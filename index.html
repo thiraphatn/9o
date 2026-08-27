@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#070b24">
+<meta name="description" content="Galaxy Guardian - เกมยิงอวกาศเพื่อการเรียนรู้วิทยาศาสตร์">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<title>Galaxy Guardian</title>
+</head>
+<body>
+<div id="app">
+  <div id="stars"></div>
+
+  <header class="topbar">
+    <button id="backBtn" class="iconBtn hidden">←</button>
+    <div class="brand">🚀 GALAXY GUARDIAN</div>
+    <div class="hudMoney">🪙 <span id="coins">0</span></div>
+  </header>
+
+  <main>
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="planetLogo">🌌</div>
+        <h1>Galaxy Guardian</h1>
+        <p>ปกป้องโลกจากเหล่าดาวเคราะห์และกาแล็กซี!</p>
+      </div>
+      <div class="menuGrid">
+        <button class="bigBtn" data-screen="levels">🚀 เริ่มเกม</button>
+        <button class="bigBtn" data-screen="shop">🛸 โรงเก็บยาน</button>
+        <button class="bigBtn" data-screen="codex">🔭 ฐานข้อมูลอวกาศ</button>
+        <button class="bigBtn" data-screen="help">❓ วิธีเล่น</button>
+      </div>
+      <div class="tip">💡 ยิงศัตรูให้ครบ 3 ตัว เพื่อหยุดเกมและเรียนรู้ข้อมูลทางวิทยาศาสตร์</div>
+    </section>
+
+    <section id="levels" class="screen">
+      <h2>เลือกด่าน</h2>
+      <div id="levelList" class="cards"></div>
+    </section>
+
+    <section id="shop" class="screen">
+      <h2>โรงเก็บยาน 🛸</h2>
+      <p class="sub">ซื้อสกินด้วยเหรียญ และใช้ความสามารถเฉพาะของแต่ละลำ</p>
+      <div id="shipList" class="cards"></div>
+    </section>
+
+    <section id="codex" class="screen">
+      <h2>ฐานข้อมูลอวกาศ 🔭</h2>
+      <div id="codexList" class="cards"></div>
+    </section>
+
+    <section id="help" class="screen">
+      <h2>วิธีเล่น</h2>
+      <div class="infoCard">
+        <p>🎯 ยิงมอนสเตอร์อวกาศที่ตกลงมาจากด้านบน</p>
+        <p>↔️ ยานขยับได้เฉพาะซ้ายและขวา</p>
+        <p>❤️ ถ้ามอนสเตอร์ข้ามเส้นป้องกันด้านล่าง จะเสียพลังชีวิต</p>
+        <p>⏱️ แต่ละด่านมีเวลาจำกัด</p>
+        <p>📚 ทุกครั้งที่ยิงครบ 3 ตัว เกมจะหยุดชั่วคราวและแสดงข้อมูลของมอนสเตอร์ตัวล่าสุด</p>
+        <p>🪙 ทำคะแนนและรับเหรียญเพื่อซื้อสกินยาน</p>
+      </div>
+    </section>
+
+    <section id="game" class="screen gameScreen">
+      <div class="gameHUD">
+        <div>❤️ <span id="hp">100</span></div>
+        <div>⏱️ <span id="timer">60</span></div>
+        <div>⭐ <span id="score">0</span></div>
+        <div>🪙 <span id="gameCoins">0</span></div>
+      </div>
+      <div class="stage">
+        <canvas id="gameCanvas"></canvas>
+        <div class="dangerLine"><span>⚠️ เขตป้องกันโลก</span></div>
+        <div id="touchHint">ลาก/กดซ้าย-ขวาเพื่อบังคับยาน</div>
+      </div>
+      <div class="controls">
+        <button id="leftBtn">◀</button>
+        <button id="fireBtn">🔥 ยิง</button>
+        <button id="rightBtn">▶</button>
+      </div>
+      <button id="pauseBtn" class="pause">Ⅱ หยุด</button>
+    </section>
+
+    <div id="infoModal" class="modal hidden">
+      <div class="modalBox">
+        <div id="modalIcon" class="modalIcon">🪐</div>
+        <h2 id="modalTitle">ข้อมูลอวกาศ</h2>
+        <p id="modalText"></p>
+        <div class="statRow"><span>ความสามารถ</span><b id="modalSkill"></b></div>
+        <button id="continueBtn" class="bigBtn">🚀 เล่นต่อ</button>
+      </div>
+    </div>
+
+    <div id="endModal" class="modal hidden">
+      <div class="modalBox">
+        <div id="endIcon" class="modalIcon">🏆</div>
+        <h2 id="endTitle">จบด่าน</h2>
+        <p id="endText"></p>
+        <button id="retryBtn" class="bigBtn">🔄 เล่นอีกครั้ง</button>
+        <button id="homeBtn" class="secondaryBtn">🏠 หน้าหลัก</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
